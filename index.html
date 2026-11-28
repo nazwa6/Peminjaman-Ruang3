@@ -53,33 +53,111 @@
 
  <h2>Form Pengajuan Peminjaman</h2>
 
-<form>
+<form id="bookingForm">
+
  <label>Nama Mahasiswa</label>
- <input type="text" placeholder="Masukkan nama">
+  <input
+        type="text"
+        id="nama"
+        placeholder="Masukkan nama mahasiswa"
+        required
+    >
 
  <br><br>
 
  <label>Nama Ruang</label>
- <select>
- <option>Ruang 101</option>
- <option>Ruang 202</option>
- <option>Laboratorium 1</option>
- </select>
+    <select id="ruang" required>
+        <option value="">Pilih Ruang</option>
+        <option value="Ruang 101">Ruang 101</option>
+        <option value="Ruang 202">Ruang 202</option>
+        <option value="Laboratorium 1">
+            Laboratorium 1
+        </option>
+    </select>
 
  <br><br>
 
  <label>Tanggal Peminjaman</label>
- <input type="date">
-
+ <input
+        type="date"
+        id="tanggal"
+        required
+    >
  <br><br>
 
- <button type="button">Ajukan Peminjaman</button>
+ <label>Jam Peminjaman</label>
+    <input
+        type="time"
+        id="jam"
+        required
+    >
+
+    <br><br>
+
+ <button type="submit">Ajukan Peminjaman</button>
 
 </form>
 
 </div>
 
  <script>
+    const jadwalTerpakai = [
+    {
+        ruang: "Ruang 101",
+        tanggal: "2026-11-30",
+        jam: "09:00"
+    },
+    {
+        ruang: "Ruang 202",
+        tanggal: "2026-12-01",
+        jam: "10:00"
+    },
+    {
+        ruang: "Laboratorium 1",
+        tanggal: "2026-12-02",
+        jam: "13:00"
+    }
+];
+
+document.getElementById("bookingForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const ruang =
+        document.getElementById("ruang").value;
+
+    const tanggal =
+        document.getElementById("tanggal").value;
+
+    const jam =
+        document.getElementById("jam").value;
+
+    const jadwalBentrok = jadwalTerpakai.some(
+        function(jadwal) {
+
+            return jadwal.ruang === ruang &&
+                   jadwal.tanggal === tanggal &&
+                   jadwal.jam === jam;
+
+        }
+    );
+
+    if (jadwalBentrok) {
+
+        alert(
+            "Maaf, jadwal ruang sudah digunakan. Silakan pilih jadwal lain."
+        );
+
+    } else {
+
+        alert(
+            "Jadwal tersedia. Pengajuan peminjaman berhasil disiapkan."
+        );
+
+    }
+
+});
 
 document.getElementById("loginForm")
     .addEventListener("submit", function(event) {
