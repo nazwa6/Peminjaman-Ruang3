@@ -96,11 +96,41 @@
 
  <button type="submit">Ajukan Peminjaman</button>
 
+<div id="notification"
+     style="
+        display: none;
+        padding: 12px;
+        margin-top: 15px;
+        border-radius: 5px;
+     ">
+</div>
+
 </form>
 
 </div>
 
  <script>
+    function showNotification(message, type) {
+
+    const notification =
+        document.getElementById("notification");
+
+    notification.textContent = message;
+    notification.style.display = "block";
+
+    if (type === "success") {
+
+        notification.style.backgroundColor = "#d4edda";
+        notification.style.color = "#155724";
+
+    } else {
+
+        notification.style.backgroundColor = "#f8d7da";
+        notification.style.color = "#721c24";
+
+    }
+
+}
     const jadwalTerpakai = [
     {
         ruang: "Ruang 101",
@@ -145,17 +175,19 @@ document.getElementById("bookingForm")
 
     if (jadwalBentrok) {
 
-        alert(
-            "Maaf, jadwal ruang sudah digunakan. Silakan pilih jadwal lain."
-        );
+    showNotification(
+        "Maaf, jadwal ruang sudah digunakan. Silakan pilih jadwal lain.",
+        "error"
+    );
 
-    } else {
+} else {
 
-        alert(
-            "Jadwal tersedia. Pengajuan peminjaman berhasil disiapkan."
-        );
+    showNotification(
+        "Jadwal tersedia. Pengajuan peminjaman dapat dilanjutkan.",
+        "success"
+    );
 
-    }
+}
 
 });
 
@@ -174,29 +206,27 @@ document.getElementById("loginForm")
             document.getElementById("loginMessage");
 
         if (username === "mahasiswa" &&
-            password === "12345") {
+        password === "12345") {
 
-            message.textContent =
-                "Login berhasil! Selamat datang.";
+        showNotification(
+            "Login berhasil! Selamat datang.",
+            "success"
+        );
 
-            message.style.color = "green";
+        document.getElementById("bookingSection")
+        .hidden = false;
 
-            document.getElementById("bookingSection")
-            .hidden = false;
-
-            document.getElementById("loginForm")
-            .hidden = true;
+        document.getElementById("loginForm")
+        .hidden = true;
 
         } else {
 
-            message.textContent =
-                "Username atau password salah!";
+    showNotification(
+        "Username atau password salah!",
+        "error"
+    );
 
-            message.style.color = "red";
-
-        }
-
-    });
+}
 
     </script>
 
